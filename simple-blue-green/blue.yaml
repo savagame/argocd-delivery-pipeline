@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: app
-  namespace: ch06-blue-green
+  namespace: myapp-blue-green
 spec:
   selector:
     matchLabels:
@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
       - name: service
-        image: spirosoik/ch06:v1.0
+        image: spirosoik/myapp:v1.0
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 3000

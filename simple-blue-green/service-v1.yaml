@@ -2,7 +2,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: app
-  namespace: ch06-blue-green
+  namespace: myapp-blue-green
 spec:
   type: LoadBalancer
   ports:
@@ -11,5 +11,5 @@ spec:
     port: 3000
     targetPort: 3000
   selector:
-    app:  app
+    app: app
     version: "1.0"

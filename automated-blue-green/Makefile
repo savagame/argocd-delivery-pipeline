@@ -5,7 +5,7 @@ DOCKER_BASE_IMAGE = alpine:3.14
 # Docker
 TAG ?= test
 REGISTRY ?= spirosoik
-CH06_IMAGE ?= ${REGISTRY}/ch06:${TAG}
+myapp_IMAGE ?= ${REGISTRY}/myapp:${TAG}
 ################################################################################
 
 .PHONY: build-linux
@@ -25,12 +25,12 @@ build-image:  ## Build the docker image for mattermost-cloud
 	--build-arg DOCKER_BUILD_IMAGE=$(DOCKER_BUILD_IMAGE) \
 	--build-arg DOCKER_BASE_IMAGE=$(DOCKER_BASE_IMAGE) \
 	--build-arg TAG=$(TAG) \
-	. -f Dockerfile -t $(CH06_IMAGE)
+	. -f Dockerfile -t $(myapp_IMAGE)
 
 .PHONY: deploy
 update-docker-tag: # Update the docker tag
 	@echo Deploying App Docker
-	yq e -i '.spec.template.spec.containers[0].image="spirosoik/ch06:${TAG}"' deployments/argo/rollout.yaml
+	yq e -i '.spec.template.spec.containers[0].image="spirosoik/myapp:${TAG}"' deployments/argo/rollout.yaml
 	sed -i 's/APP_VERSION/${TAG}/g' deployments/integration-tests/integration-job.yaml
 	git config user.name github-actions
 	git config user.email github-actions@github.com
@@ -84,4 +84,4 @@ lint: check-lint # Run lint in go
 .PHONY: push-image
 push-image: build-image # Docker push
 	@echo Pushing docker image
-	docker push ${CH06_IMAGE}
+	docker push ${myapp_IMAGE}

@@ -5,7 +5,7 @@ DOCKER_BASE_IMAGE = alpine:3.14
 # Docker
 TAG ?= test
 REGISTRY ?= spirosoik
-CH06_IMAGE ?= ${REGISTRY}/ch06:${TAG}
+myapp_IMAGE ?= ${REGISTRY}/myapp:${TAG}
 ################################################################################
 
 .PHONY: build-linux
@@ -25,9 +25,9 @@ build-image:  ## Build the docker image for mattermost-cloud
 	--build-arg DOCKER_BUILD_IMAGE=$(DOCKER_BUILD_IMAGE) \
 	--build-arg DOCKER_BASE_IMAGE=$(DOCKER_BASE_IMAGE) \
 	--build-arg TAG=$(TAG) \
-	. -f Dockerfile -t $(CH06_IMAGE)
+	. -f Dockerfile -t $(myapp_IMAGE)
 
 .PHONY: push-docker
 push-image: build-image # Docker push
 	@echo Pushing docker image
-	docker push ${CH06_IMAGE}
+	docker push ${myapp_IMAGE}
